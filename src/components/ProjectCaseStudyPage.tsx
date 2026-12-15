@@ -23,9 +23,11 @@ interface ProjectCaseStudyPageProps {
 function CaseStudyVisualFrame({
   slot,
   fallbackTitle,
+  liveDemoUrl,
 }: {
   slot: CaseStudyScreenshotSlot;
   fallbackTitle: string;
+  liveDemoUrl?: string;
 }) {
   return (
     <figure className="w-full max-w-[440px] mx-auto lg:mx-0">
@@ -46,9 +48,21 @@ function CaseStudyVisualFrame({
             <p className="mt-4 font-serif text-base text-[#111110]">
               {slot.title}
             </p>
-            <p className="mt-1.5 text-xs leading-relaxed text-[#6C6B66] max-w-[30ch]">
-              Screenshot placeholder reserved for captured application screens
-            </p>
+            {liveDemoUrl ? (
+              <a
+                href={liveDemoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#111110] bg-[#FDFCFA] border border-[#D4D0C8] rounded-md hover:border-[#111110] transition-colors duration-150 whitespace-nowrap"
+              >
+                <span>Open Live Application</span>
+                <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+              </a>
+            ) : (
+              <p className="mt-1.5 text-xs leading-relaxed text-[#6C6B66] max-w-[30ch]">
+                Screenshot placeholder reserved for captured application screens
+              </p>
+            )}
           </div>
         )}
       </div>
@@ -144,24 +158,42 @@ export function ProjectCaseStudyPage({
 
               {/* View on GitHub & Live Demo Actions */}
               <div className="mt-8 flex flex-wrap items-center gap-3.5">
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs md:text-sm font-medium bg-[#111110] text-[#F7F6F3] rounded-md hover:bg-[#2A2A27] transition-colors duration-150 whitespace-nowrap shrink-0"
-                >
-                  <Github className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-                  <span>View on GitHub</span>
-                </a>
+                {project.githubUrl && (
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs md:text-sm font-medium bg-[#111110] text-[#F7F6F3] rounded-md hover:bg-[#2A2A27] transition-colors duration-150 whitespace-nowrap shrink-0"
+                  >
+                    <Github className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                    <span>View on GitHub</span>
+                  </a>
+                )}
 
-                <a
-                  href={project.liveDemoPlaceholder}
-                  onClick={handleLiveDemoPlaceholder}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs md:text-sm font-medium text-[#111110] border border-[#D4D0C8] rounded-md hover:border-[#111110] hover:bg-[#EFECE6]/70 transition-colors duration-150 whitespace-nowrap shrink-0"
-                >
-                  <span>Live Demo</span>
-                  <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-                </a>
+                {project.liveDemoUrl ? (
+                  <a
+                    href={project.liveDemoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={
+                      project.githubUrl
+                        ? 'inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs md:text-sm font-medium text-[#111110] border border-[#D4D0C8] rounded-md hover:border-[#111110] hover:bg-[#EFECE6]/70 transition-colors duration-150 whitespace-nowrap shrink-0'
+                        : 'inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs md:text-sm font-medium bg-[#111110] text-[#F7F6F3] rounded-md hover:bg-[#2A2A27] transition-colors duration-150 whitespace-nowrap shrink-0'
+                    }
+                  >
+                    <span>Live Demo</span>
+                    <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                  </a>
+                ) : project.liveDemoPlaceholder ? (
+                  <a
+                    href={project.liveDemoPlaceholder}
+                    onClick={handleLiveDemoPlaceholder}
+                    className="inline-flex items-center justify-center gap-2 px-5 py-2.5 text-xs md:text-sm font-medium text-[#111110] border border-[#D4D0C8] rounded-md hover:border-[#111110] hover:bg-[#EFECE6]/70 transition-colors duration-150 whitespace-nowrap shrink-0"
+                  >
+                    <span>Live Demo</span>
+                    <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                  </a>
+                ) : null}
               </div>
             </div>
 
@@ -200,6 +232,11 @@ export function ProjectCaseStudyPage({
             <p className="mt-5 text-[15px] md:text-base leading-[1.78] text-[#3D3D3A] max-w-[60ch]">
               {caseStudy.overview}
             </p>
+            {project.highlight && (
+              <p className="mt-4 pt-4 border-t border-[#E2DFD9] text-sm md:text-[15px] leading-[1.72] text-[#5C5B56] italic max-w-[58ch]">
+                {project.highlight}
+              </p>
+            )}
           </div>
 
           <div className="lg:col-span-5 flex lg:justify-end">
@@ -222,6 +259,7 @@ export function ProjectCaseStudyPage({
             <CaseStudyVisualFrame
               slot={caseStudy.visualSlots.secondary}
               fallbackTitle={project.name}
+              liveDemoUrl={project.liveDemoUrl}
             />
           </div>
 
@@ -419,24 +457,42 @@ export function ProjectCaseStudyPage({
             </button>
 
             <div className="flex flex-wrap items-center gap-4">
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs md:text-sm font-medium bg-[#111110] text-[#F7F6F3] rounded-md hover:bg-[#2A2A27] transition-colors duration-150 whitespace-nowrap shrink-0"
-              >
-                <Github className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-                <span>View on GitHub</span>
-              </a>
+              {project.githubUrl && (
+                <a
+                  href={project.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs md:text-sm font-medium bg-[#111110] text-[#F7F6F3] rounded-md hover:bg-[#2A2A27] transition-colors duration-150 whitespace-nowrap shrink-0"
+                >
+                  <Github className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                  <span>View on GitHub</span>
+                </a>
+              )}
 
-              <a
-                href={project.liveDemoPlaceholder}
-                onClick={handleLiveDemoPlaceholder}
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-[#3D3D3A] hover:text-[#111110] transition-colors duration-150 whitespace-nowrap shrink-0"
-              >
-                <span>Live Demo</span>
-                <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
-              </a>
+              {project.liveDemoUrl ? (
+                <a
+                  href={project.liveDemoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={
+                    project.githubUrl
+                      ? 'inline-flex items-center gap-1.5 text-sm font-medium text-[#3D3D3A] hover:text-[#111110] transition-colors duration-150 whitespace-nowrap shrink-0'
+                      : 'inline-flex items-center gap-2 px-4 py-2 text-xs md:text-sm font-medium bg-[#111110] text-[#F7F6F3] rounded-md hover:bg-[#2A2A27] transition-colors duration-150 whitespace-nowrap shrink-0'
+                  }
+                >
+                  <span>Live Demo</span>
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              ) : project.liveDemoPlaceholder ? (
+                <a
+                  href={project.liveDemoPlaceholder}
+                  onClick={handleLiveDemoPlaceholder}
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#3D3D3A] hover:text-[#111110] transition-colors duration-150 whitespace-nowrap shrink-0"
+                >
+                  <span>Live Demo</span>
+                  <ArrowUpRight className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                </a>
+              ) : null}
             </div>
           </div>
         </nav>

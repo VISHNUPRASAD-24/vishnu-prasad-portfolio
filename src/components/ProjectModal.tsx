@@ -114,9 +114,15 @@ export function ProjectModal({
                     {project.extendedOverview}
                   </p>
 
+                  {project.highlight && (
+                    <p className="mt-3 text-xs leading-[1.65] text-[#5C5B56] italic">
+                      {project.highlight}
+                    </p>
+                  )}
+
                   <div className="mt-6 pt-5 border-t border-[#E2DFD9]">
                     <p className="text-xs font-medium text-[#6C6B66]">
-                      Technology &amp; Focus
+                      Technology &amp; Capabilities
                     </p>
                     <ul className="mt-2.5 space-y-1.5 text-sm text-[#111110]">
                       {project.stack.map((tech) => (
@@ -139,26 +145,44 @@ export function ProjectModal({
                     View Case Study →
                   </button>
 
-                  <div className="flex flex-wrap items-center gap-3">
-                    <a
-                      href={project.githubUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#111110] border border-[#D4D0C8] rounded-md hover:border-[#111110] hover:bg-[#EFECE6] transition-colors duration-150 whitespace-nowrap"
-                    >
-                      <Github className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                      <span>View on GitHub</span>
-                    </a>
+                  {(project.githubUrl ||
+                    project.liveDemoUrl ||
+                    project.liveDemoPlaceholder) && (
+                    <div className="flex flex-wrap items-center gap-3">
+                      {project.githubUrl && (
+                        <a
+                          href={project.githubUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#111110] border border-[#D4D0C8] rounded-md hover:border-[#111110] hover:bg-[#EFECE6] transition-colors duration-150 whitespace-nowrap"
+                        >
+                          <Github className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                          <span>View on GitHub</span>
+                        </a>
+                      )}
 
-                    <a
-                      href={project.liveDemoPlaceholder}
-                      onClick={(e) => handleLinkClick(e, project.name, 'Live Demo')}
-                      className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#111110] border border-[#D4D0C8] rounded-md hover:border-[#111110] hover:bg-[#EFECE6] transition-colors duration-150 whitespace-nowrap"
-                    >
-                      <span>Live Demo</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
-                    </a>
-                  </div>
+                      {project.liveDemoUrl ? (
+                        <a
+                          href={project.liveDemoUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#111110] border border-[#D4D0C8] rounded-md hover:border-[#111110] hover:bg-[#EFECE6] transition-colors duration-150 whitespace-nowrap"
+                        >
+                          <span>Live Demo</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                        </a>
+                      ) : project.liveDemoPlaceholder ? (
+                        <a
+                          href={project.liveDemoPlaceholder}
+                          onClick={(e) => handleLinkClick(e, project.name, 'Live Demo')}
+                          className="flex-1 inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium text-[#111110] border border-[#D4D0C8] rounded-md hover:border-[#111110] hover:bg-[#EFECE6] transition-colors duration-150 whitespace-nowrap"
+                        >
+                          <span>Live Demo</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" strokeWidth={1.75} aria-hidden="true" />
+                        </a>
+                      ) : null}
+                    </div>
+                  )}
                 </div>
               </div>
             </div>

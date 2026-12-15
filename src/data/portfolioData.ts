@@ -43,12 +43,15 @@ export interface ProjectItem {
   category: string;
   subtitle: string;
   description: string;
+  highlight?: string;
+  keyHighlights?: string[];
   extendedOverview: string;
   stack: string[];
   image: string;
   imageAlt: string;
-  githubUrl: string;
-  liveDemoPlaceholder: string;
+  githubUrl?: string;
+  liveDemoUrl?: string;
+  liveDemoPlaceholder?: string;
   featured?: boolean;
   caseStudy: ProjectCaseStudy;
 }
@@ -249,48 +252,183 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
+    id: 'later',
+    slug: 'later',
+    route: '/projects/later',
+    index: '02',
+    name: 'LATER',
+    category: 'Personal Productivity / Memory Management / Web Application',
+    subtitle: 'Personal Productivity · Memory Management · Web App',
+    description:
+      'LATER is a personal memory and digital space application designed to help users save, organise and revisit meaningful digital moments, links and personal memories.',
+    highlight:
+      'Built with a focus on privacy, simplicity and a warm, minimal user experience. Designed to make saving and revisiting personal digital memories effortless.',
+    keyHighlights: [
+      'Digital pinboard & Connection Wall for organising saved memories',
+      'Password-protected Private Space with private attachment encryption',
+      'Support for images, files, attachments, and URL link previews',
+      'Installable PWA with IndexedDB, LocalStorage & Android Share Target',
+    ],
+    extendedOverview:
+      'LATER is a personal memory and digital space application designed to help users save, organise and revisit meaningful digital moments, links and personal memories — built around privacy, simplicity, and a warm, minimal experience.',
+    stack: [
+      'Progressive Web App (PWA)',
+      'IndexedDB',
+      'LocalStorage',
+      'Private Attachment Encryption',
+      'Android Share Target',
+    ],
+    image: '/src/assets/images/project_later_visual_1797354430907.jpg',
+    imageAlt:
+      'Editorial still life representing LATER — a warm linen pinboard with archival cotton cards, vellum envelopes, and a brass key symbolizing private digital memory curation',
+    liveDemoUrl: 'https://later-bice.vercel.app/',
+    caseStudy: {
+      pageTitle: 'LATER – Personal Memory & Digital Space Web Application',
+      category: 'Personal Productivity / Memory Management / Web Application',
+      shortIntro:
+        'A personal memory and digital space application designed to help users save, organise, and revisit meaningful digital moments, links, and personal memories with privacy and calm simplicity.',
+      overview:
+        'LATER is a personal memory and digital space application built with a focus on privacy, simplicity, and a warm, minimal user experience. It gives users a dedicated, uncluttered space to collect links, attachments, connections, and personal moments they want to return to — without the noise of conventional feeds or scattered bookmarks.',
+      problemOrConceptHeading: 'Problem',
+      problemOrConcept:
+        'Meaningful links, personal notes, images, and saved files often end up scattered across browser bookmarks, messaging apps, and unorganised folders. Users rarely have a quiet, private digital space that keeps everyday saves easy to capture while protecting sensitive personal memories.',
+      solution:
+        'LATER brings saving and revisiting into a unified, warm web application combining a digital pinboard, a Connection Wall, and a password-protected Private Space with encrypted attachments. Backed by IndexedDB and LocalStorage, enhanced with link previews and Android Share Target integration, and installable as a Progressive Web App, it keeps personal memories immediate and private.',
+      featuresHeading: 'Key Features',
+      featuresIntro:
+        'Crafted around everyday privacy, local-first storage, and effortless saving across mobile and desktop.',
+      features: [
+        {
+          title: 'Digital pinboard',
+          detail:
+            'A calm visual space for saving personal memories, important content, and meaningful digital moments.',
+        },
+        {
+          title: 'Connection Wall',
+          detail:
+            'A dedicated view for organising and revisiting saved connections in a structured, personal layout.',
+        },
+        {
+          title: 'Password-protected Private Space',
+          detail:
+            'A separate private space protected by a password to keep sensitive memories and entries secluded.',
+        },
+        {
+          title: 'Images, files & attachments',
+          detail:
+            'Native support for storing images, files, and personal attachments directly alongside saved items.',
+        },
+        {
+          title: 'Link previews for saved URLs',
+          detail:
+            'Clear previews for saved web links so URLs stay recognisable and effortless to revisit.',
+        },
+        {
+          title: 'IndexedDB & LocalStorage storage',
+          detail:
+            'Browser-based persistence using IndexedDB and LocalStorage for dependable local data storage.',
+        },
+        {
+          title: 'Private attachment encryption',
+          detail:
+            'Encryption for private attachments to strengthen privacy for sensitive files stored inside the application.',
+        },
+        {
+          title: 'Android Share Target integration',
+          detail:
+            'Direct integration with the Android share sheet so users can send links and content straight into LATER.',
+        },
+        {
+          title: 'Installable Progressive Web App (PWA)',
+          detail:
+            'Installable directly onto a device home screen for fast, focused, app-like everyday access.',
+        },
+      ],
+      verifiedTechnologies: [
+        'Progressive Web App (PWA)',
+        'IndexedDB',
+        'LocalStorage',
+        'Private Attachment Encryption',
+        'Android Share Target',
+      ],
+      technologyNote:
+        'Lists only verified storage, platform, and privacy capabilities implemented in LATER.',
+      learningHeading: 'My Learning',
+      learningParagraphs: [
+        'Building LATER deepened my understanding of local-first web architecture — balancing IndexedDB for rich attachments and LocalStorage for lightweight state while preserving fast, responsive interactions.',
+        'Implementing a password-protected Private Space with private attachment encryption, URL link previews, Android Share Target integration, and PWA installability taught me how thoughtful privacy engineering and restrained interface craft work together to make a personal tool feel trustworthy and calm.',
+      ],
+      visualSlots: {
+        primary: {
+          figure: 'Fig. 01',
+          title: 'Personal Memory Curation & Privacy Direction',
+          caption:
+            'Editorial visual representation reflecting LATER’s calm pinboard, archival warmth, and private space ethos.',
+          image: '/src/assets/images/project_later_visual_1797354430907.jpg',
+          imageAlt:
+            'Warm linen pinboard with archival cotton cards, vellum envelopes, and brass key representing LATER',
+        },
+        secondary: {
+          figure: 'Fig. 02',
+          title: 'Pinboard, Connection Wall & Private Space',
+          caption:
+            'Visit the live application to explore the digital pinboard, Connection Wall, link previews, and password-protected Private Space directly.',
+          isPlaceholder: true,
+        },
+      },
+    },
+  },
+  {
     id: 'telos',
     slug: 'telos',
     route: '/projects/telos',
-    index: '02',
-    name: 'Telos',
-    category: 'Gamified Cloud Learning and Career Tracking Platform',
-    subtitle: 'Gamified Cloud Learning and Career Tracking Platform',
+    index: '03',
+    name: 'TELOS',
+    category: 'Cloud Computing / Cloud Learning / Web Application',
+    subtitle: 'Cloud Computing · Cloud Learning · Web App',
     description:
-      'A gamified cloud learning and career tracking platform built to make technical learning structured, engaging, and aligned with long-term career progression.',
+      'TELOS is a cloud-focused learning project built around exploring and understanding cloud computing concepts through a structured learning journey.',
+    highlight:
+      'An exploration of cloud computing, practical learning and building an understanding of cloud technologies.',
+    keyHighlights: [
+      'Interactive learning journey & structured cloud learning roadmap',
+      'Daily learning logs and streak tracking for steady consistency',
+      'Personal dashboard with clear progress analytics',
+      'LocalStorage-based progress management with zero backend friction',
+    ],
     extendedOverview:
-      'Telos reframes cloud learning and career planning as a guided, milestone-driven journey — combining gamified motivation with clear visibility into ongoing skill and career growth.',
+      'TELOS is a cloud-focused learning web application built around exploring and understanding cloud computing concepts through a structured learning journey — combining a cloud roadmap with daily logging, streak tracking, and personal progress analytics.',
     stack: ['React', 'Vite', 'Tailwind CSS', 'localStorage'],
-    image: '/src/assets/images/project_telos_preview_1797165803811.jpg',
+    image: '/src/assets/images/project_telos_visual_1797354431615.jpg',
     imageAlt:
-      'Visual preview of Telos, a gamified cloud learning and career tracking platform displaying structured learning paths',
+      'Minimalist architectural editorial photograph representing TELOS — stepped warm limestone terraces ascending calmly toward sunlit clouds',
     githubUrl: 'https://github.com/VISHNUPRASAD-24/cloud-journey',
     liveDemoPlaceholder: 'https://telos-demo.example.com',
     caseStudy: {
-      pageTitle: 'Telos – Gamified Cloud Learning and Career Tracking Platform',
-      category: 'EdTech & Personal Productivity',
+      pageTitle: 'TELOS – Cloud Computing & Structured Learning Journey',
+      category: 'Cloud Computing / Cloud Learning / Web Application',
       shortIntro:
-        'A gamified personal learning tracker designed to make cloud learning structured, consistent, and measurable.',
+        'A cloud-focused learning project built around exploring and understanding cloud computing concepts through a structured, measurable learning journey.',
       overview:
-        'Telos is a gamified personal learning tracker built to bring clarity and momentum to learning cloud technologies. By pairing a structured cloud roadmap with daily logging, streak tracking, and a personal progress dashboard, Telos turns self-directed study into a visible, measurable journey.',
+        'TELOS is a cloud-focused learning web application built to bring clarity and momentum to exploring cloud computing concepts. By pairing a structured cloud learning roadmap with daily learning logs, streak tracking, and a personal progress dashboard, TELOS turns self-directed study into a visible, practical learning journey.',
       problemOrConceptHeading: 'Problem',
       problemOrConcept:
-        'Learning cloud technologies without a roadmap can become confusing and difficult to track. With dozens of services, certifications, and concepts to cover, self-learners often lose direction, struggle to maintain daily consistency, and have no lightweight way to see how far they have progressed.',
+        'Learning cloud computing without a clear structure can quickly feel overwhelming. With wide conceptual ground to cover across cloud fundamentals and services, self-learners often lose direction, struggle to maintain daily consistency, and lack a lightweight way to review how far they have progressed.',
       solution:
-        'Telos solves this with a personal learning platform that combines clear cloud roadmaps, structured progress tracking, and lightweight gamification. Everything runs cleanly in the browser with localStorage-based persistence, making it immediate and frictionless to log study sessions and follow a personal learning path.',
+        'TELOS addresses this through a personal cloud learning web application that combines a structured roadmap, daily study logging, and lightweight gamification. Running cleanly in the browser with localStorage-based progress management, it makes tracking practical cloud learning immediate and distraction-free.',
       featuresHeading: 'Key Features',
       featuresIntro:
-        'Focused on clarity, consistency, and immediate feedback for independent cloud learners.',
+        'Focused on clarity, practical consistency, and visible momentum for independent cloud learners.',
       features: [
         {
           title: 'Interactive learning journey',
           detail:
-            'A step-by-step interactive view guiding learners through milestones in an engaging sequence.',
+            'A step-by-step interactive view guiding learners through milestones in a structured sequence.',
         },
         {
           title: 'Cloud learning roadmap',
           detail:
-            'A structured breakdown of cloud topics to clarify what to study next without guesswork.',
+            'A structured breakdown of cloud computing topics to clarify what to study next without guesswork.',
         },
         {
           title: 'Daily learning logs',
@@ -321,18 +459,18 @@ export const PROJECTS: ProjectItem[] = [
       verifiedTechnologies: ['React', 'Vite', 'Tailwind CSS', 'localStorage'],
       learningHeading: 'My Learning',
       learningParagraphs: [
-        'Designing Telos taught me how to structure a learning journey so that complex technical domains feel approachable rather than overwhelming. Translating broad cloud concepts into clear milestones helped me practice breaking big goals into trackable units.',
-        'On the interface side, building daily logs, streak states, and progress analytics with React, Tailwind CSS, and localStorage sharpened my ability to manage client-side state cleanly and design interactive dashboards that reward consistent habits without visual clutter.',
+        'Building TELOS was an exploration of cloud computing, practical learning, and organizing complex technical subjects into a structured progression. Translating broad cloud concepts into clear milestones helped deepen my understanding of cloud technologies.',
+        'On the engineering side, implementing daily logs, streak states, and progress analytics with React, Vite, Tailwind CSS, and localStorage sharpened my ability to manage client-side state cleanly and design calm learning interfaces that reward consistency.',
       ],
       visualSlots: {
         primary: {
           figure: 'Fig. 01',
-          title: 'Cloud Learning Roadmap & Personal Dashboard',
+          title: 'Structured Cloud Learning Direction',
           caption:
-            'Concept visual representing Telos’s structured cloud learning pathways and progress overview.',
-          image: '/src/assets/images/project_telos_preview_1797165803811.jpg',
+            'Editorial architectural visual representing TELOS’s layered cloud learning progression and steady upward milestones.',
+          image: '/src/assets/images/project_telos_visual_1797354431615.jpg',
           imageAlt:
-            'Telos gamified cloud learning and career tracking platform preview',
+            'Stepped warm limestone terraces ascending toward sunlit clouds representing TELOS',
         },
         secondary: {
           figure: 'Fig. 02',
@@ -348,7 +486,7 @@ export const PROJECTS: ProjectItem[] = [
     id: 'penguin-game',
     slug: 'penguin-game',
     route: '/projects/penguin-game',
-    index: '03',
+    index: '04',
     name: 'Penguin Adventure',
     category: '3D Antarctic Adventure Game',
     subtitle: '3D Antarctic Adventure Game',
